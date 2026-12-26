@@ -57,3 +57,6 @@ SimpleSignal = "mountaindouw/simplesignal@1.2.3"
 ```
 ### Github
 Download `SimpleSignal.rbxm` from this repository and drag it into Roblox Studio.
+
+## License
+Released under the [MIT License](LICENSE).
