@@ -1,6 +1,6 @@
 [package]
-name = "mountaindouw/simplesignal"
-version = "1.2.3"
+name = "ouw2204/simplesignal"
+version = "1.2.4"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
 license = "MIT"

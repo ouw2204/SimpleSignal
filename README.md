@@ -53,7 +53,7 @@ Removes all current connections
 ## Installation
 ### Wally
 ```
-SimpleSignal = "mountaindouw/simplesignal@1.2.3"
+SimpleSignal = "ouw2204/simplesignal@1.2.4"
 ```
 ### Github
 Download `SimpleSignal.rbxm` from this repository and drag it into Roblox Studio.

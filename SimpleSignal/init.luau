@@ -102,40 +102,41 @@ local runner = function()
         if perform(cy()) then break end;
     end
 end
-local zerocheck = 0;
-local increment = 1;
 local caller = error
+-- Handlers may connect or disconnect while the signal fires, so both fire
+-- methods walk a snapshot of the connections: the live array shifts under
+-- table.remove. Connections disconnected mid-fire (signal == nil) are skipped
+-- and ones added mid-fire wait for the next fire.
+local snapshot = function(self)
+    local n = #self;
+    return table.move(self,1,n,1,table.create(n)),n
+end
 function mt:Fire(...)
-    
-    local i = #self;
-    while i >zerocheck do
-        local v = self[i];
-        if v == nil then continue end;
+    local list,n = snapshot(self);
+    for i = n,1,-1 do
+        local v = list[i];
+        if v.signal == nil then continue end;
         if cur == nil then
             cur = task.spawn(runner)
         end
         local er,m = cr(cur,v.func,...)
-       
+
         if not er then
             task.spawn(caller,`'{m}'\n{debug.traceback(cur)}`)
             cur = nil;
         end
-        i -=increment
     end
 end
 -- no task.spawn
 function mt:BasicFire(...)
-    local i = #self;
-    while i >zerocheck do
-        local v = self[i]
-        if v == nil then
-            continue
-        end
+    local list,n = snapshot(self);
+    for i = n,1,-1 do
+        local v = list[i];
+        if v.signal == nil then continue end;
         v.func(...)
         if v.Once == true and v.Disconnect then
             v:Disconnect()
         end
-        i -= increment
     end
 end
 --queus and waits for connections
